@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>越南尋緣記 - 互動式角色扮演</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="particles-canvas"></canvas>
+    <div class="stars"></div>
+    
+    <div class="mode-toggle" id="modeToggle" title="切換模式">
+        <span class="icon">🌙</span>
+    </div>
+    
+    <!-- 角色狀態列 -->
+    <div class="character-status" id="statusBar">
+        <div class="status-item">
+            <span class="status-icon">💪</span>
+            <span class="status-label">勇氣值</span>
+            <div class="status-bar">
+                <div class="status-fill" id="courageBar" style="width: 50%"></div>
+            </div>
+        </div>
+        <div class="status-item">
+            <span class="status-icon">❤️</span>
+            <span class="status-label">愛情指數</span>
+            <div class="status-bar">
+                <div class="status-fill love" id="loveBar" style="width: 30%"></div>
+            </div>
+        </div>
+        <div class="status-item">
+            <span class="status-icon">✨</span>
+            <span class="status-label">師恩加持</span>
+            <div class="status-bar">
+                <div class="status-fill master" id="masterBar" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- 開場畫面 -->
+        <div class="game-intro" id="gameIntro">
+            <h1 class="site-title">
+                <span>越</span><span>南</span><span>尋</span><span>緣</span><span>記</span>
+            </h1>
+            <div class="intro-text">
+                <p>你是<strong>周奕宏</strong>，一位對愛情充滿憧憬的年輕人。</p>
+                <p>聽聞遙遠的越南有你命中注定的佳人...</p>
+                <p>但這趟旅程充滿未知與挑戰。</p>
+                <p class="highlight">你是否有勇氣踏上這段尋愛之旅？</p>
+            </div>
+            <button class="start-btn" id="startGame">🎮 開始冒險</button>
+        </div>
+        
+        <!-- 遊戲主畫面 -->
+        <div class="game-main" id="gameMain" style="display: none;">
+            <!-- 場景圖片 -->
+            <div class="scene-image" id="sceneImage">
+                <div class="character-portrait" id="characterPortrait">
+                    <span class="portrait-emoji">🧑</span>
+                    <span class="portrait-name">周奕宏</span>
+                </div>
+            </div>
+            
+            <!-- 對話框 -->
+            <div class="dialogue-box" id="dialogueBox">
+                <div class="speaker-name" id="speakerName">旁白</div>
+                <div class="dialogue-text" id="dialogueText"></div>
+                <button class="next-btn" id="nextBtn" style="display: none;">繼續 ▶</button>
+            </div>
+            
+            <!-- 選擇按鈕 -->
+            <div class="choices" id="choicesContainer" style="display: none;"></div>
+            
+            <!-- 詩歌展示 -->
+            <div class="poem-display" id="poemDisplay" style="display: none;">
+                <h3>📜 你的故事詩篇</h3>
+                <div class="poem-lines" id="poemLines"></div>
+            </div>
+        </div>
+        
+        <!-- 結局畫面 -->
+        <div class="game-ending" id="gameEnding" style="display: none;">
+            <h2 class="ending-title" id="endingTitle"></h2>
+            <div class="ending-poem" id="endingPoem"></div>
+            <div class="ending-text" id="endingText"></div>
+            <button class="restart-btn" id="restartBtn">🔄 重新開始</button>
+        </div>
+        
+        <footer>
+            <div class="footer-content">
+                <p>© 2024 互動式詩歌RPG | 你的選擇，你的故事</p>
+                <p class="tech-stack">HTML5 • CSS3 • JavaScript • Canvas</p>
+            </div>
+        </footer>
+    </div>
+    
+    <div class="cursor-trail"></div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,736 @@
+:root {
+    --primary: #da251d;
+    --secondary: #ffcd00;
+    --accent: #ff6b6b;
+    --dark: #1a1a2e;
+    --light: #fff5e6;
+    --glow: #ffd700;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Serif TC', 'Microsoft JhengHei', serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+    color: #fff;
+    cursor: none;
+}
+
+body.light-mode {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    color: #333;
+}
+
+#particles-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.stars::before,
+.stars::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    box-shadow: 
+        100px 200px white, 200px 100px white, 300px 300px white,
+        400px 150px white, 500px 250px white, 150px 400px white,
+        600px 350px white, 250px 500px white, 700px 100px white,
+        800px 400px white, 350px 150px white, 450px 450px white;
+    animation: twinkle 3s infinite;
+}
+
+.stars::after {
+    box-shadow: 
+        150px 100px white, 250px 200px white, 350px 250px white,
+        450px 100px white, 550px 300px white, 200px 450px white,
+        650px 300px white, 300px 550px white, 750px 150px white,
+        850px 450px white, 400px 200px white, 500px 500px white;
+    animation: twinkle 3s infinite 1.5s;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+.mode-toggle {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.mode-toggle:hover {
+    transform: scale(1.1) rotate(180deg);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.mode-toggle .icon {
+    font-size: 24px;
+}
+
+.container {
+    max-width: 1000px;
+    width: 90%;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    padding: 80px 60px;
+    position: relative;
+    z-index: 1;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.light-mode .container {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.site-title {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 4.5em;
+    background: linear-gradient(135deg, #da251d, #ffcd00, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+    filter: drop-shadow(0 0 30px rgba(218, 37, 29, 0.5));
+}
+
+.site-title span {
+    display: inline-block;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.site-title span:nth-child(1) { animation-delay: 0s; }
+.site-title span:nth-child(2) { animation-delay: 0.1s; }
+.site-title span:nth-child(3) { animation-delay: 0.2s; }
+.site-title span:nth-child(4) { animation-delay: 0.3s; }
+.site-title span:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.subtitle {
+    font-size: 1.4em;
+    color: var(--light);
+    font-style: italic;
+    min-height: 2em;
+    opacity: 0.9;
+}
+
+body.light-mode .subtitle {
+    color: var(--dark);
+}
+
+.typing-effect::after {
+    content: '|';
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.header-decoration {
+    width: 200px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--glow), transparent);
+    margin: 30px auto 0;
+    border-radius: 10px;
+    box-shadow: 0 0 20px var(--glow);
+}
+
+.controls {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.ctrl-btn {
+    padding: 15px 40px;
+    font-size: 1.1em;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Noto Serif TC', serif;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.ctrl-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.ctrl-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.ctrl-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+}
+
+.poem-container {
+    margin: 60px 0;
+}
+
+.poem-verse {
+    margin: 40px 0;
+}
+
+.poem-divider {
+    text-align: center;
+    font-size: 2em;
+    margin: 40px 0;
+    color: var(--glow);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+.poem-line {
+    font-size: 2.2em;
+    margin: 25px 0;
+    opacity: 0;
+    transform: translateX(-100px) rotateY(-90deg);
+    perspective: 1000px;
+    position: relative;
+    padding: 15px 20px;
+    transition: all 0.5s ease;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.poem-line.active {
+    animation: reveal3D 1s forwards;
+}
+
+@keyframes reveal3D {
+    to {
+        opacity: 1;
+        transform: translateX(0) rotateY(0);
+    }
+}
+
+.line-number {
+    font-size: 0.5em;
+    opacity: 0.4;
+    font-family: 'Courier New', monospace;
+    min-width: 40px;
+}
+
+.line-text {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.line-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.2), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 10px;
+}
+
+.poem-line:hover {
+    transform: translateX(20px) scale(1.05);
+    color: var(--glow);
+    text-shadow: 0 0 30px rgba(79, 172, 254, 0.8);
+}
+
+.poem-line:hover .line-glow {
+    opacity: 1;
+}
+
+.poem-translation {
+    margin-top: 60px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    border-left: 4px solid var(--glow);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.poem-translation.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.poem-translation h3 {
+    color: var(--glow);
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+.poem-translation p {
+    line-height: 2;
+    opacity: 0.9;
+    font-size: 1.1em;
+}
+
+footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-content p {
+    margin: 10px 0;
+    opacity: 0.7;
+}
+
+.tech-stack {
+    font-size: 0.9em;
+    color: var(--glow);
+}
+
+.cursor-trail {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--glow), transparent);
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    opacity: 0.6;
+}
+
+/* 角色狀態列 */
+.character-status {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 20px;
+    z-index: 999;
+    min-width: 250px;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.status-item {
+    margin: 15px 0;
+}
+
+.status-icon {
+    font-size: 1.5em;
+    margin-right: 10px;
+}
+
+.status-label {
+    font-size: 0.9em;
+    color: #fff;
+    opacity: 0.8;
+}
+
+.status-bar {
+    width: 100%;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    margin-top: 5px;
+    overflow: hidden;
+}
+
+.status-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4facfe, #00f2fe);
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+.status-fill.love {
+    background: linear-gradient(90deg, #ff6b6b, #ff8e8e);
+}
+
+.status-fill.master {
+    background: linear-gradient(90deg, #ffd700, #ffed4e);
+}
+
+/* 開場畫面 */
+.game-intro {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.intro-text {
+    font-size: 1.3em;
+    line-height: 2.5;
+    margin: 40px 0;
+    color: var(--light);
+}
+
+.intro-text strong {
+    color: var(--glow);
+    font-size: 1.2em;
+}
+
+.highlight {
+    font-size: 1.4em;
+    color: var(--accent);
+    font-weight: bold;
+    margin-top: 30px;
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+    50% { text-shadow: 0 0 30px rgba(255, 215, 0, 1); }
+}
+
+.start-btn,
+.restart-btn {
+    padding: 20px 60px;
+    font-size: 1.5em;
+    background: linear-gradient(135deg, #ff6b6b, #ffd700);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    margin-top: 40px;
+    transition: all 0.3s ease;
+    font-family: 'Noto Serif TC', serif;
+    box-shadow: 0 10px 40px rgba(255, 107, 107, 0.4);
+    font-weight: bold;
+}
+
+.start-btn:hover,
+.restart-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 50px rgba(255, 107, 107, 0.6);
+}
+
+/* 場景圖片 */
+.scene-image {
+    width: 100%;
+    height: 300px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.scene-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300"><path fill="rgba(255,255,255,0.1)" d="M0,100 Q250,200 500,100 T1000,100 L1000,300 L0,300 Z"/></svg>');
+    background-size: cover;
+}
+
+.character-portrait {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 15px 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.portrait-emoji {
+    font-size: 3em;
+    margin-bottom: 10px;
+}
+
+.portrait-name {
+    color: white;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* 對話框 */
+.dialogue-box {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    margin: 30px 0;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    min-height: 150px;
+}
+
+.speaker-name {
+    color: var(--glow);
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 15px;
+    display: inline-block;
+    padding: 5px 15px;
+    background: rgba(255, 215, 0, 0.2);
+    border-radius: 10px;
+}
+
+.dialogue-text {
+    color: white;
+    font-size: 1.3em;
+    line-height: 2;
+    min-height: 60px;
+}
+
+.next-btn {
+    float: right;
+    padding: 10px 30px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border: none;
+    border-radius: 25px;
+    color: white;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.next-btn:hover {
+    transform: translateX(5px);
+}
+
+/* 選擇按鈕 */
+.choices {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.choice-btn {
+    padding: 20px 30px;
+    font-size: 1.2em;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 15px;
+    color: white;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.3s ease;
+    font-family: 'Noto Serif TC', serif;
+    position: relative;
+    overflow: hidden;
+}
+
+.choice-btn::before {
+    content: '▶';
+    position: absolute;
+    left: -30px;
+    transition: left 0.3s ease;
+}
+
+.choice-btn:hover {
+    background: rgba(255, 215, 0, 0.2);
+    border-color: var(--glow);
+    transform: translateX(10px);
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
+}
+
+.choice-btn:hover::before {
+    left: 15px;
+}
+
+/* 詩歌展示 */
+.poem-display {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 30px;
+    margin: 30px 0;
+    border-left: 4px solid var(--glow);
+}
+
+.poem-display h3 {
+    color: var(--glow);
+    margin-bottom: 20px;
+    font-size: 1.5em;
+}
+
+.poem-lines {
+    font-size: 1.5em;
+    line-height: 2.5;
+    color: white;
+}
+
+.poem-lines .poem-line {
+    opacity: 0;
+    animation: fadeInUp 0.8s forwards;
+    margin: 10px 0;
+}
+
+.poem-lines .poem-line:nth-child(1) { animation-delay: 0.2s; }
+.poem-lines .poem-line:nth-child(2) { animation-delay: 0.4s; }
+.poem-lines .poem-line:nth-child(3) { animation-delay: 0.6s; }
+.poem-lines .poem-line:nth-child(4) { animation-delay: 0.8s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 結局畫面 */
+.game-ending {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.ending-title {
+    font-size: 3em;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 30px;
+}
+
+.ending-poem {
+    font-size: 1.8em;
+    line-height: 2.5;
+    margin: 40px 0;
+    color: var(--light);
+}
+
+.ending-text {
+    font-size: 1.3em;
+    line-height: 2;
+    margin: 30px 0;
+    color: var(--light);
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 40px 25px;
+    }
+    
+    .site-title {
+        font-size: 3em;
+    }
+    
+    .poem-line {
+        font-size: 1.5em;
+    }
+    
+    .controls {
+        flex-direction: column;
+    }
+    
+    .ctrl-btn {
+        width: 100%;
+    }
+    
+    body {
+        cursor: auto;
+    }
+    
+    .cursor-trail {
+        display: none;
+    }
+    
+    .character-status {
+        left: 10px;
+        right: 10px;
+        min-width: auto;
+        padding: 15px;
+    }
+    
+    .scene-image {
+        height: 200px;
+    }
+    
+    .dialogue-text {
+        font-size: 1.1em;
+    }
+    
+    .choice-btn {
+        font-size: 1em;
+        padding: 15px 20px;
+    }
+}
